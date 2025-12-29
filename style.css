@@ -1,0 +1,244 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+body{
+    min-height: 100vh;
+    background: url(./files/nature.jpg);
+    color: white;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.container{
+    width: 80%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.container .allclock{
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.allclock .digitalclock{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+.digitalclock .clock , .digitalclock .date{
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: 10px;
+    font-size: 38px;
+}
+.digitalclock .clock .myclock{
+    font-size: 72px;
+}
+.digitalclock .date .weekday, .clock .timeday{
+    font-size: 24px;
+}
+
+
+.allclock .analogclock{
+    width: 250px;
+    height: 250px;
+    background: url(./files/clock-1.gif);
+    background-size: cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    border-radius: 50%;
+    border: 5px solid rgba(1, 100, 250, 0.1);
+    background-color: blue;
+    /* box-shadow: 0 -90px 20px rgba(255, 255, 255, 0.4)
+       inset 0 -100px 20px rgba(255, 255, 255, 1) ; */
+    box-shadow: 0 0 100px rgba(0, 0, 0, 0.5);
+}
+.analogclock::before{
+    content: '';
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background-color: white;
+    z-index: 10;
+    border: none;
+}
+.analogclock div{
+    width: 7px;
+    height: 70px;
+    border-radius: 50% 50% 20% 20%;
+    position: absolute;
+    background-color: greenyellow;
+    bottom: 50%;
+    z-index: 2;
+    transform-origin: bottom;
+}
+.analogclock .minuteArrow{
+    z-index: 3;
+    height: 90px;
+    width: 5px;
+    transform: rotateZ(90deg);
+}
+.analogclock .secondArrow{
+    height: 100px;
+    z-index: 4;
+    background-color: white;
+    transform: rotateZ(120deg);
+    width: 3px;
+}
+.secondArrow::before{
+    content: '';
+    width: 3px;
+    height: 115px;
+    background-color: white;
+    position: absolute;
+}
+
+.alarmclock{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 5px;
+    background-color: rgba(255, 255, 255, 0.5);
+    width: 400px;
+    border-radius: 20px;
+}
+.alarmclock img{
+    width: 120px;
+    margin-top: 20px;
+}
+.imagecall{
+    animation: imagecalling 0.1s infinite linear;
+}
+@keyframes imagecalling {
+    from{transform: translateY(0px);}
+    to{transform: translateY(-10px);}
+}
+.alarmclock .remaintime{
+    font-size: 32px;
+    margin: 20px 0;
+}
+.alarmclock .content{
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin: 5px 0 20px 0;
+}
+.content .control{
+    width: 100%;
+}
+.control select{
+    width: 100%;
+    font-size: 18px;
+    border: none;
+    padding: 5px;
+    border-radius: 5px;
+}
+.alarmclock button{
+    width: 100%;
+    border-radius: 10px;
+    border: none;
+    font-size: 22px;
+    padding: 10px 0;
+    margin-bottom: 20px;
+}
+.alarmbtn:active{
+    background-color: green;
+    color: white;
+}
+.disable{
+    opacity: 0.5;
+    pointer-events: none;
+}
+.settings{
+    display: flex;
+    justify-content: space-between;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    position: absolute;
+    bottom: 15%;
+    width: 200px;
+    left: 10%;
+}
+.settings div{
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    width: 100%;
+}
+.settings span{
+    font-size: 14px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+.settings select{
+    width: 100%;
+    padding: 3px 5px;
+    font-size: 16px;
+    border-radius: 5px;
+    border: none;
+    outline: none;
+    background-color: rgba(255, 255, 255, 0.5);
+    color: black;
+    font-weight: bold;
+}
+.msg{
+    position: absolute;
+    direction: rtl;
+    border-radius: 15px;
+    padding: 10px 20px;
+    display: none;
+}
+.warnmsg{
+    top: 0;
+    background-color: rgb(198, 180, 16);
+    animation: warning 2s 1 linear;
+}
+.goodmsg{
+    bottom: 1px;
+    right: 10px;
+    background-color: green;
+    animation: gooding 1s 1 linear;
+}
+.badmsg{
+    bottom: 1px;
+    right: 10px;
+    background-color: red;
+    animation: gooding 1s 1 linear;
+}
+@keyframes warning {
+    0%{transform: translateY(1px);
+    opacity: 0.1;}
+    50%{transform: translateY(50px);
+    opacity: 1;}
+    100%{transform: translateY(1px);
+    opacity: 0.1;}
+}
+@keyframes gooding {
+    0%{transform: translateY(1px);
+    opacity: 0.1;}
+    100%{transform: translateY(-50px);
+    opacity: 1;}
+
+}
+@keyframes bading {
+    0%{transform: translateY(1px);
+    opacity: 0.1;}
+    100%{transform: translateY(-50px);
+    opacity: 1;}
+
+}

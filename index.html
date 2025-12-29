@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Clock 1</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- 1404 / 01-حمل / day-15 / 5 شنبه / friday -->
+</head>
+
+<body>
+    <div class="container">
+        <div class="allclock">
+            <div class="digitalclock">
+                <div class="clock">
+                    <div class="myclock"></div>
+                    <div class="timeday"></div>
+                </div>
+                <div class="date">
+                    <div class="mydate"></div>
+                    <div class="weekday"></div>
+                </div>
+                <div class="settings" dir="rtl">
+                    <div class="mode">
+                        <span>استفاده از قالب: </span>
+                        <select id="h1224">
+                            <option value="h24" selected>24 ساعته</option>
+                            <option value="h12">12 ساعته</option>
+                        </select>
+                    </div>
+                    <div class="mode">
+                        <span>نوع تاریخ: </span>
+                        <select id="dhm">
+                            <option value="dm" selected>میلادی</option>
+                            <option value="dh">شمسی</option>
+                        </select>
+                    </div>
+                    <div class="mode" dir="rtl">
+                        <span>نوع قالب تاریخ: </span>
+                        <select id="dq" dir="ltr">
+                            <option value="d1" selected>0000/00/00</option>
+                            <option value="d2">0000-00-00</option>
+                            <option value="d3">0000-XX-00</option>
+                            <option value="d4">0000/XX/00</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="analogclock">
+                <div class="hourArrow"></div>
+                <div class="minuteArrow"></div>
+                <div class="secondArrow"></div>
+            </div>
+        </div>
+        <div class="alarmclock">
+            <img class="img1" src="./files/clock-4.png">
+            <div class="remaintime">00:00:00</div>
+            <div class="content" dir="rtl">
+                <div class="control">
+                    <select class="selectq">
+                        <option selected hidden value="Hour">ساعت</option>
+                    </select>
+                </div>
+                <div class="control">
+                    <select class="selectq">
+                        <option selected hidden value="Minute">دقیقه</option>
+                    </select>
+                </div>
+            </div>
+            <button class="alarmbtn">افزودن زنگ هشدار</button>
+        </div>
+        <div class="warnmsg msg">
+            <h2>زمان هشدار درستی انتخاب کنید.</h2>
+        </div>
+        <div class="goodmsg msg">
+            <h2>زنگ هشدار به درستی تعیین شد.</h2>
+        </div>
+        <div class="badmsg msg">
+            <h2>زنگ هشدار حذف شد.</h2>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
